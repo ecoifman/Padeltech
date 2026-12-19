@@ -4,14 +4,13 @@ import "@fontsource-variable/heebo"
 
 import "./globals.css"
 import { dirOf, isLocale } from "@/lib/locales"
+import { SITE_NAME, SITE_URL } from "@/lib/site"
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "http://127.0.0.1:4321"
-  ),
-  title: "PADELTECH ישראל",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
   description:
-    "נציגות הרשת העולמית PADELTECH בישראל.",
+    "PADELTECH ישראל: מועדון פאדל בישראל. המועדון הראשון בדרך, ומדריכים על המשחק, המגרש וההקמה.",
   icons: {
     icon: [
       { url: "/favicon.png", type: "image/png", sizes: "64x64" },

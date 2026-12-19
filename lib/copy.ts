@@ -10,7 +10,7 @@ const he = {
   meta: {
     title: "PADELTECH ישראל — מועדוני פאדל",
     description:
-      "PADELTECH היא רשת מועדוני פאדל בינלאומית שנבנית בתקן אחד. המועדון הראשון בישראל בדרך — שמרו לכם מקום.",
+      "PADELTECH ישראל: מועדון פאדל בישראל. המועדון הראשון בדרך — שמרו לכם מקום ברשימת הפתיחה, וקראו מדריכים על המשחק, המגרש וההקמה.",
   },
   nav: {
     padel: "לשחק",
@@ -35,7 +35,7 @@ const he = {
     brand: "PADELTECH",
     eyebrow: "PADELTECH ישראל",
     title: "באים לשחק.",
-    body: "PADELTECH היא רשת מועדוני פאדל בינלאומית שנבנית בתקן אחד. המועדון הראשון בישראל בדרך.",
+    body: "מועדון פאדל שנבנה בישראל לפי תקן אחד, תקן הפדרציה הבינלאומית (FIP). המועדון הראשון בדרך.",
   },
   line: "זה לא המקום שבו שוכרים מגרש. זה המקום שבאים אליו לשחק.",
   experience: {
@@ -237,7 +237,7 @@ const he = {
   storyPage: {
     title: "יותר ממשחק. מקום להשתייך אליו.",
     body: "זה לא המקום שבו שוכרים מגרש. זה המקום שבאים אליו לשחק.",
-    more: "PADELTECH היא רשת בינלאומית של מועדוני פאדל. בכל מקום שבו היא פועלת, המגרשים נבנים לפי אותו תקן, והמועדון בנוי סביב מה שקורה לפני המשחק, במהלכו ואחריו.",
+    more: "המגרשים של PADELTECH נבנים לפי תקן FIP, והמועדון בנוי סביב מה שקורה לפני המשחק, במהלכו ואחריו.",
     principles: "לשחק · להתחבר · מועדון · קהילה · ציוד",
   },
   groupsPage: {
@@ -401,7 +401,7 @@ const en: typeof he = {
   meta: {
     title: "PADELTECH Israel — Padel clubs",
     description:
-      "PADELTECH is an international network of padel clubs built to one standard. The first club in Israel is on its way — save your spot.",
+      "PADELTECH Israel: a padel club for Israel. The first club is on its way — save your spot on the opening list.",
   },
   nav: {
     padel: "Play",
@@ -426,7 +426,7 @@ const en: typeof he = {
     brand: "PADELTECH",
     eyebrow: "PADELTECH Israel",
     title: "Come to play.",
-    body: "PADELTECH is an international network of padel clubs built to one standard. The first club in Israel is on its way.",
+    body: "A padel club being built in Israel to one standard, the international federation's (FIP). The first club is on its way.",
   },
   line: "Not where you rent a court. Where you come to play.",
   experience: {
@@ -628,7 +628,7 @@ const en: typeof he = {
   storyPage: {
     title: "More than a game. A place to belong.",
     body: "Not where you rent a court. Where you come to play.",
-    more: "PADELTECH is an international network of padel clubs. Wherever it operates, courts are built to the same standard, and the club is designed around what happens before, during and after the game.",
+    more: "PADELTECH courts are built to the FIP standard, and the club is designed around what happens before, during and after the game.",
     principles: "Play · Connect · Club · Community · Gear",
   },
   groupsPage: {

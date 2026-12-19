@@ -27,7 +27,7 @@ export async function generateMetadata({
   return {
     title: t.meta.title,
     description: t.meta.description,
-    alternates: { languages: { he: "/he", en: "/en" } },
+    alternates: { canonical: `/${locale}`, languages: { he: "/he", en: "/en" } },
     openGraph: {
       title: t.meta.title,
       description: t.meta.description,
