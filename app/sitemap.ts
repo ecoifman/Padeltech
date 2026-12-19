@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 
 import { articles } from "@/lib/articles"
-import { CONTENT_UPDATED, SITE_URL } from "@/lib/site"
+import { CONTENT_UPDATED, absoluteUrl } from "@/lib/site"
 
 const both = [
   "",
@@ -16,16 +16,21 @@ const both = [
 ]
 const hebrewOnly = [...articles.map((a) => `/${a.slug}`), "/faq", "/about"]
 
+export const dynamic = "force-static"
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const updated = new Date(CONTENT_UPDATED)
   const entries: MetadataRoute.Sitemap = both.map((path) => ({
-    url: `${SITE_URL}/he${path}`,
+    url: absoluteUrl(`/he${path}`),
     alternates: {
-      languages: { he: `${SITE_URL}/he${path}`, en: `${SITE_URL}/en${path}` },
+      languages: {
+        he: absoluteUrl(`/he${path}`),
+        en: absoluteUrl(`/en${path}`),
+      },
     },
   }))
   for (const path of hebrewOnly) {
-    entries.push({ url: `${SITE_URL}/he${path}`, lastModified: updated })
+    entries.push({ url: absoluteUrl(`/he${path}`), lastModified: updated })
   }
   return entries
 }

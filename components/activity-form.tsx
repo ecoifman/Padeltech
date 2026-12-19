@@ -1,6 +1,6 @@
 "use client"
 
-import { useId, useState } from "react"
+import { useEffect, useId, useState } from "react"
 
 import {
   ConsentRow,
@@ -15,6 +15,8 @@ import { Spinner } from "@/components/ui/spinner"
 import type { Copy } from "@/lib/copy"
 import {
   activityInterests,
+  isActivityInterest,
+  isRegion,
   regions,
   type ActivityInterest,
   type Region,
@@ -43,6 +45,18 @@ export function ActivityForm({
   const [interest, setInterest] = useState<ActivityInterest | "">(defaultInterest)
   const [wantsReply, setWantsReply] = useState(false)
   const [marketingConsent, setMarketingConsent] = useState(false)
+
+  // Static hosting cannot read the query string on the server, so links such as
+  // ?interest=...&region=... preselect the fields here, in the browser.
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search)
+    const wantedInterest = query.get("interest")
+    const wantedRegion = query.get("region")
+    if (wantedInterest && isActivityInterest(wantedInterest)) setInterest(wantedInterest)
+    if (wantedRegion && isRegion(wantedRegion)) setRegion(wantedRegion)
+  }, [])
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const control = fieldControlClass
 

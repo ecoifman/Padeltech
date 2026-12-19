@@ -9,7 +9,6 @@ import { RegionPicker } from "@/components/region-picker"
 import { generalFaq, publishedClubs } from "@/lib/clubs"
 import { getCopy } from "@/lib/copy"
 import { isLocale } from "@/lib/locales"
-import { isActivityInterest, isRegion } from "@/lib/options"
 import { localePath } from "@/lib/paths"
 
 export async function generateMetadata({
@@ -28,19 +27,15 @@ export async function generateMetadata({
 
 export default async function ClubsPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ locale: string }>
-  searchParams: Promise<{ interest?: string; region?: string }>
 }) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()
-  const query = await searchParams
   const t = getCopy(locale)
   const clubs = publishedClubs()
-  const interest =
-    query.interest && isActivityInterest(query.interest) ? query.interest : ""
-  const region = query.region && isRegion(query.region) ? query.region : ""
+  const interest = ""
+  const region = ""
 
   return (
     <>

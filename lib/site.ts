@@ -16,8 +16,14 @@ export const CONTACT = {
   whatsappUrl: "https://wa.me/972542363473",
 } as const
 
+/** Pages are exported as folders, so their addresses end with a slash. Files (logo.png) do not. */
+export function withSlash(path: string) {
+  const full = path.startsWith("/") ? path : `/${path}`
+  return full.endsWith("/") || /\.[a-z0-9]+$/i.test(full) ? full : `${full}/`
+}
+
 export function absoluteUrl(path: string) {
-  return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`
+  return `${SITE_URL}${withSlash(path)}`
 }
 
 /** Date the guides were last reviewed (ISO). Used in the pages and in Article JSON-LD. */
@@ -38,7 +44,7 @@ export function pageMetadata({
   description: string
   type?: "website" | "article"
 }): Metadata {
-  const canonical = `/${locale}${path}`
+  const canonical = withSlash(`/${locale}${path}`)
   return {
     title,
     description,

@@ -2,13 +2,14 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
+import { RedirectPage } from "@/components/redirect-page"
 import { Section } from "@/components/brand/section"
 import {
   Breadcrumbs,
   RelatedLinks,
   SignupPrompt,
 } from "@/components/guide-page"
-import { CONTACT, pageMetadata } from "@/lib/site"
+import { CONTACT, absoluteUrl, pageMetadata } from "@/lib/site"
 
 const TITLE = "אודות PADELTECH ישראל"
 
@@ -34,6 +35,7 @@ export default async function AboutPage({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
+  if (locale === "en") return <RedirectPage to={absoluteUrl("/he/about")} />
   if (locale !== "he") notFound()
 
   return (
