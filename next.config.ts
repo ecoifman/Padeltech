@@ -32,6 +32,13 @@ const nextConfig: NextConfig = {
         destination: "/:locale",
         permanent: false,
       },
+      // The guides exist in Hebrew only, so the language switch lands on the Hebrew page.
+      {
+        source:
+          "/en/:slug(what-is-padel|court-dimensions|build-a-court|build-courts-israel|faq|about)",
+        destination: "/he/:slug",
+        permanent: false,
+      },
     ]
   },
 }

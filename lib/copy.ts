@@ -10,7 +10,7 @@ const he = {
   meta: {
     title: "PADELTECH ישראל — מועדוני פאדל",
     description:
-      "PADELTECH היא רשת מועדוני פאדל בינלאומית שנבנית בתקן אחד. המועדון הראשון בישראל בדרך — שמרו לכם מקום.",
+      "PADELTECH ישראל: מועדון פאדל בישראל. המועדון הראשון בדרך — שמרו לכם מקום ברשימת הפתיחה, וקראו מדריכים על המשחק, המגרש וההקמה.",
   },
   nav: {
     padel: "לשחק",
@@ -401,7 +401,7 @@ const en: typeof he = {
   meta: {
     title: "PADELTECH Israel — Padel clubs",
     description:
-      "PADELTECH is an international network of padel clubs built to one standard. The first club in Israel is on its way — save your spot.",
+      "PADELTECH Israel: a padel club for Israel. The first club is on its way — save your spot on the opening list.",
   },
   nav: {
     padel: "Play",
