@@ -17,8 +17,10 @@ const AI_CRAWLERS = [
   "Google-Extended",
 ]
 
+export const dynamic = "force-static"
+
 export default function robots(): MetadataRoute.Robots {
-  const open = { allow: "/", disallow: ["/admin", "/api/"] }
+  const open = { allow: "/", disallow: [] }
   return {
     rules: [
       { userAgent: "*", ...open },

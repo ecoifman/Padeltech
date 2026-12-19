@@ -6,7 +6,6 @@ import { BrandImage } from "@/components/brand-image"
 import { Container } from "@/components/ui-layout"
 import { getCopy } from "@/lib/copy"
 import { isLocale } from "@/lib/locales"
-import { isActivityInterest } from "@/lib/options"
 
 export async function generateMetadata({
   params,
@@ -21,17 +20,13 @@ export async function generateMetadata({
 
 export default async function PadelPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ locale: string }>
-  searchParams: Promise<{ interest?: string }>
 }) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()
-  const query = await searchParams
   const t = getCopy(locale)
-  const interest =
-    query.interest && isActivityInterest(query.interest) ? query.interest : ""
+  const interest = ""
 
   return (
     <>

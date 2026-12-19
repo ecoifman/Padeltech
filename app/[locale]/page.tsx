@@ -14,7 +14,6 @@ import { HomeSignup } from "@/components/home-signup"
 import { HomeWellness } from "@/components/home-wellness"
 import { getCopy } from "@/lib/copy"
 import { isLocale } from "@/lib/locales"
-import { isActivityInterest, isRegion } from "@/lib/options"
 
 export async function generateMetadata({
   params,
@@ -39,17 +38,14 @@ export async function generateMetadata({
 
 export default async function HomePage({
   params,
-  searchParams,
 }: {
   params: Promise<{ locale: string }>
-  searchParams: Promise<{ interest?: string; region?: string }>
 }) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()
-  const query = await searchParams
   const t = getCopy(locale)
-  const interest = query.interest && isActivityInterest(query.interest) ? query.interest : ""
-  const region = query.region && isRegion(query.region) ? query.region : ""
+  const interest = ""
+  const region = ""
 
   // Order follows the message map in .cursor/rules/padeltech-voice.mdc.
   return (

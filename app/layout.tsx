@@ -1,9 +1,7 @@
 import type { Metadata } from "next"
-import { headers } from "next/headers"
 import "@fontsource-variable/heebo"
 
 import "./globals.css"
-import { dirOf, isLocale } from "@/lib/locales"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
 
 export const metadata: Metadata = {
@@ -19,20 +17,15 @@ export const metadata: Metadata = {
   },
 }
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const headerList = await headers()
-  const raw = headerList.get("x-locale") ?? "he"
-  const locale = isLocale(raw) ? raw : "he"
-  const dir = dirOf(locale)
-
   return (
     <html
-      lang={locale}
-      dir={dir}
+      lang="he"
+      dir="rtl"
       suppressHydrationWarning
       className="font-sans antialiased"
     >

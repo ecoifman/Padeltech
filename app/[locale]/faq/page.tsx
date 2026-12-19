@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+import { RedirectPage } from "@/components/redirect-page"
 import { Section } from "@/components/brand/section"
 import {
   Breadcrumbs,
@@ -12,7 +13,7 @@ import { JsonLd } from "@/components/json-ld"
 import { ALL_SOURCES } from "@/lib/articles"
 import { faqItems } from "@/lib/faq"
 import { faqSchema } from "@/lib/schema"
-import { CONTENT_UPDATED_LABEL, pageMetadata } from "@/lib/site"
+import { CONTENT_UPDATED_LABEL, absoluteUrl, pageMetadata } from "@/lib/site"
 
 const TITLE = "שאלות ותשובות על פאדל"
 
@@ -38,6 +39,7 @@ export default async function FaqPage({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
+  if (locale === "en") return <RedirectPage to={absoluteUrl("/he/faq")} />
   if (locale !== "he") notFound()
 
   return (

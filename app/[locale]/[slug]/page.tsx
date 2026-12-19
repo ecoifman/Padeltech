@@ -1,14 +1,18 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+import { RedirectPage } from "@/components/redirect-page"
 import { GuidePage } from "@/components/guide-page"
 import { articles, getArticle } from "@/lib/articles"
 import { articleSchema } from "@/lib/schema"
-import { pageMetadata } from "@/lib/site"
+import { absoluteUrl, pageMetadata } from "@/lib/site"
 
-// The guides are Hebrew only. /en/<slug> redirects to /he/<slug> (next.config.ts).
+// The guides are Hebrew only. /en/<slug> is built as a redirect page to /he/<slug>.
 export function generateStaticParams() {
-  return articles.map((article) => ({ locale: "he", slug: article.slug }))
+  return articles.flatMap((article) => [
+    { locale: "he", slug: article.slug },
+    { locale: "en", slug: article.slug },
+  ])
 }
 
 export async function generateMetadata({
@@ -35,6 +39,9 @@ export default async function GuideRoute({
 }) {
   const { locale, slug } = await params
   const article = getArticle(slug)
+  if (locale === "en" && article) {
+    return <RedirectPage to={absoluteUrl(`/he/${article.slug}`)} />
+  }
   if (locale !== "he" || !article) notFound()
   return <GuidePage article={article} schema={articleSchema(article)} />
 }
