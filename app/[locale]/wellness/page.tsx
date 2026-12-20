@@ -6,6 +6,7 @@ import { BrandImage } from "@/components/brand-image"
 import { Container } from "@/components/ui-layout"
 import { getCopy } from "@/lib/copy"
 import { isLocale } from "@/lib/locales"
+import { pageMetadata } from "@/lib/site"
 
 export async function generateMetadata({
   params,
@@ -15,10 +16,12 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const t = getCopy(locale)
-  return {
+  return pageMetadata({
+    locale,
+    path: "/wellness",
     title: `${t.nav.wellness} — ${t.hero.brand}`,
     description: t.wellnessPage.lead,
-  }
+  })
 }
 
 export default async function WellnessPage({

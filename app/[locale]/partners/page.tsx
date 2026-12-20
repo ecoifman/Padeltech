@@ -6,6 +6,7 @@ import { HomeStandard } from "@/components/home-standard"
 import { PropertyForm } from "@/components/property-form"
 import { getCopy } from "@/lib/copy"
 import { isLocale } from "@/lib/locales"
+import { pageMetadata } from "@/lib/site"
 
 export async function generateMetadata({
   params,
@@ -15,10 +16,12 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const t = getCopy(locale)
-  return {
+  return pageMetadata({
+    locale,
+    path: "/partners",
     title: `${t.nav.partners} — ${t.hero.brand}`,
     description: t.partnersPage.body,
-  }
+  })
 }
 
 export default async function PartnersPage({

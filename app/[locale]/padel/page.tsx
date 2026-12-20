@@ -6,6 +6,7 @@ import { BrandImage } from "@/components/brand-image"
 import { Container } from "@/components/ui-layout"
 import { getCopy } from "@/lib/copy"
 import { isLocale } from "@/lib/locales"
+import { pageMetadata } from "@/lib/site"
 
 export async function generateMetadata({
   params,
@@ -15,7 +16,12 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const t = getCopy(locale)
-  return { title: `${t.nav.padel} — ${t.hero.brand}`, description: t.padelPage.lead }
+  return pageMetadata({
+    locale,
+    path: "/padel",
+    title: `${t.nav.padel} — ${t.hero.brand}`,
+    description: t.padelPage.lead,
+  })
 }
 
 export default async function PadelPage({

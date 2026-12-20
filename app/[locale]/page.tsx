@@ -26,11 +26,17 @@ export async function generateMetadata({
   return {
     title: t.meta.title,
     description: t.meta.description,
-    alternates: { canonical: `/${locale}`, languages: { he: "/he", en: "/en" } },
+    alternates: { canonical: `/${locale}/`, languages: { he: "/he/", en: "/en/", "x-default": "/he/" } },
     openGraph: {
       title: t.meta.title,
       description: t.meta.description,
       locale: locale === "he" ? "he_IL" : "en_US",
+      images: ["/brand/cinema/hero-poster-clean.jpg"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t.meta.title,
+      description: t.meta.description,
       images: ["/brand/cinema/hero-poster-clean.jpg"],
     },
   }

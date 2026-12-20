@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { Section, SectionHeader } from "@/components/brand/section"
 import { getCopy } from "@/lib/copy"
 import { isLocale } from "@/lib/locales"
+import { pageMetadata } from "@/lib/site"
 
 export async function generateMetadata({
   params,
@@ -13,7 +14,12 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const t = getCopy(locale)
-  return { title: `${t.privacyPage.title} — ${t.hero.brand}`, description: t.privacyPage.intro }
+  return pageMetadata({
+    locale,
+    path: "/privacy",
+    title: `${t.privacyPage.title} — ${t.hero.brand}`,
+    description: t.privacyPage.intro,
+  })
 }
 
 export default async function PrivacyPage({

@@ -9,6 +9,7 @@ import { RegionPicker } from "@/components/region-picker"
 import { generalFaq, publishedClubs } from "@/lib/clubs"
 import { getCopy } from "@/lib/copy"
 import { isLocale } from "@/lib/locales"
+import { pageMetadata } from "@/lib/site"
 import { localePath } from "@/lib/paths"
 
 export async function generateMetadata({
@@ -19,10 +20,12 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const t = getCopy(locale)
-  return {
+  return pageMetadata({
+    locale,
+    path: "/clubs",
     title: `${t.nav.club} — ${t.hero.brand}`,
     description: t.clubsPage.body,
-  }
+  })
 }
 
 export default async function ClubsPage({

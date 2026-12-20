@@ -22,12 +22,18 @@ export function organizationSchema(locale: Locale) {
     url: absoluteUrl(`/${locale}`),
     logo: absoluteUrl("/brand/logo.png"),
     telephone: CONTACT.phoneTel,
+    email: "info@padeltech.co.il",
+    areaServed: { "@type": "Country", name: "Israel" },
+    description:
+      locale === "he"
+        ? "PADELTECH ישראל בונה מועדון פאדל בישראל. המועדון הראשון בדרך. באתר מדריכים על פאדל, מגרשים והקמה."
+        : "PADELTECH Israel is building a padel club in Israel. The first club is on its way.",
     contactPoint: [
       {
         "@type": "ContactPoint",
         contactType: "customer service",
         telephone: CONTACT.phoneTel,
-        availableLanguage: ["he"],
+        availableLanguage: ["he", "en"],
       },
     ],
   }
@@ -73,5 +79,17 @@ export function breadcrumbSchema(crumbs: { name: string; path: string }[]) {
       name: crumb.name,
       item: absoluteUrl(crumb.path),
     })),
+  }
+}
+
+export function websiteSchema(locale: Locale) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    url: absoluteUrl(`/${locale}`),
+    inLanguage: locale === "he" ? "he-IL" : "en",
+    publisher: { "@id": ORG_ID },
   }
 }

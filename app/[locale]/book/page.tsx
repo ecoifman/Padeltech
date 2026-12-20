@@ -5,6 +5,7 @@ import { Section, SectionHeader } from "@/components/brand/section"
 import { BookFlow } from "@/components/book-flow"
 import { getCopy } from "@/lib/copy"
 import { isLocale } from "@/lib/locales"
+import { pageMetadata } from "@/lib/site"
 
 export async function generateMetadata({
   params,
@@ -14,7 +15,12 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const t = getCopy(locale)
-  return { title: `${t.bookPage.title} — ${t.hero.brand}`, description: t.bookPage.lead }
+  return pageMetadata({
+    locale,
+    path: "/book",
+    title: `${t.bookPage.title} — ${t.hero.brand}`,
+    description: t.bookPage.lead,
+  })
 }
 
 export default async function BookPage({
