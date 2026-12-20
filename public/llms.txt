@@ -8,6 +8,8 @@ PADELTECH Israel (padeltech.co.il) is building a padel club in Israel. The first
 
 - [מה זה פאדל? כללי המשחק, ציוד וניקוד](https://padeltech.co.il/he/what-is-padel/): ספורט מחבט בזוגות במגרש סגור בקירות זכוכית, 10 על 20 מטר.
 - [מידות מגרש פאדל: גודל, גובה ושטח בטיחות](https://padeltech.co.il/he/court-dimensions/): טבלת מידות, גובה הרשת והקירות, ושטח לכמה מגרשים.
+- [מה ההבדל בין פאדל לטניס?](https://padeltech.co.il/he/padel-vs-tennis/): טבלת השוואה: מגרש, קירות, מחבט, הגשה ומתכונת.
+- [כמה עולה להשכיר מגרש פאדל בישראל?](https://padeltech.co.il/he/padel-court-rental-cost/): טווח מחירים מכתבת ביזפורטל (ינואר 2026). לא מחירון של PADELTECH.
 - [הקמת מגרש פאדל: שלבים ודרישות](https://padeltech.co.il/he/build-a-court/): מאישורים ועד תאורה, בסיס וניקוז, קירות זכוכית, דשא וקירוי.
 - [הקמת מגרשי פאדל בישראל: היתרים ורעש](https://padeltech.co.il/he/build-courts-israel/): מידע כללי על היתר בנייה ורעש מול שכנים. לא ייעוץ משפטי.
 - [שאלות ותשובות על פאדל](https://padeltech.co.il/he/faq/): תשובות קצרות על משחק, מגרש, הקמה והיתרים.
