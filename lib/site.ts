@@ -30,12 +30,16 @@ export function absoluteUrl(path: string) {
 export const CONTENT_UPDATED = "2026-12-20"
 export const CONTENT_UPDATED_LABEL = "20 בדצמבר 2026"
 
+/** Default share image (absolute URL via metadataBase). */
+export const DEFAULT_OG_IMAGE = "/brand/cinema/hero-poster-clean.jpg"
+
 export function pageMetadata({
   locale,
   path,
   title,
   description,
   type = "website",
+  hebrewOnly = false,
 }: {
   locale: Locale
   /** Path after the locale, e.g. "/faq". Empty string for the home page. */
@@ -43,12 +47,26 @@ export function pageMetadata({
   title: string
   description: string
   type?: "website" | "article"
+  /** True for pages that exist only in Hebrew (guides): no en alternate. */
+  hebrewOnly?: boolean
 }): Metadata {
   const canonical = withSlash(`/${locale}${path}`)
+  const heUrl = withSlash(`/he${path}`)
   return {
     title,
     description,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      ...(hebrewOnly
+        ? {}
+        : {
+            languages: {
+              he: heUrl,
+              en: withSlash(`/en${path}`),
+              "x-default": heUrl,
+            },
+          }),
+    },
     openGraph: {
       title,
       description,
@@ -56,6 +74,13 @@ export function pageMetadata({
       siteName: SITE_NAME,
       locale: locale === "he" ? "he_IL" : "en_US",
       type,
+      images: [DEFAULT_OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [DEFAULT_OG_IMAGE],
     },
   }
 }

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { primaryCta } from "@/lib/booking"
 import { getCopy } from "@/lib/copy"
 import { isLocale } from "@/lib/locales"
+import { pageMetadata } from "@/lib/site"
 
 export async function generateMetadata({
   params,
@@ -17,7 +18,12 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const t = getCopy(locale)
-  return { title: `${t.nav.story} — ${t.hero.brand}`, description: t.storyPage.more }
+  return pageMetadata({
+    locale,
+    path: "/story",
+    title: `${t.nav.story} — ${t.hero.brand}`,
+    description: t.storyPage.more,
+  })
 }
 
 export default async function StoryPage({

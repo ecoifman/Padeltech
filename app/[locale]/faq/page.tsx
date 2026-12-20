@@ -25,6 +25,7 @@ export async function generateMetadata({
   const { locale } = await params
   if (locale !== "he") return {}
   return pageMetadata({
+    hebrewOnly: true,
     locale: "he",
     path: "/faq",
     title: `${TITLE} — PADELTECH ישראל`,

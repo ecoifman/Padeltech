@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const updated = new Date(CONTENT_UPDATED)
   const entries: MetadataRoute.Sitemap = both.map((path) => ({
     url: absoluteUrl(`/he${path}`),
+    lastModified: updated,
     alternates: {
       languages: {
         he: absoluteUrl(`/he${path}`),

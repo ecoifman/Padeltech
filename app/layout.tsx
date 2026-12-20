@@ -9,6 +9,11 @@ export const metadata: Metadata = {
   title: SITE_NAME,
   description:
     "PADELTECH ישראל: מועדון פאדל בישראל. המועדון הראשון בדרך, ומדריכים על המשחק, המגרש וההקמה.",
+  openGraph: {
+    siteName: SITE_NAME,
+    images: ["/brand/cinema/hero-poster-clean.jpg"],
+  },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: [
       { url: "/favicon.png", type: "image/png", sizes: "64x64" },

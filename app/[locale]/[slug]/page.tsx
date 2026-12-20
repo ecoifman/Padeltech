@@ -24,6 +24,7 @@ export async function generateMetadata({
   const article = getArticle(slug)
   if (locale !== "he" || !article) return {}
   return pageMetadata({
+    hebrewOnly: true,
     locale: "he",
     path: `/${article.slug}`,
     title: `${article.title} — PADELTECH ישראל`,

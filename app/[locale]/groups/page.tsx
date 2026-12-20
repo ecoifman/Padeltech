@@ -5,6 +5,7 @@ import { GroupsForm } from "@/components/groups-form"
 import { Container, CopyBlock } from "@/components/ui-layout"
 import { getCopy } from "@/lib/copy"
 import { isLocale } from "@/lib/locales"
+import { pageMetadata } from "@/lib/site"
 
 export async function generateMetadata({
   params,
@@ -14,7 +15,12 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const t = getCopy(locale)
-  return { title: `${t.nav.groups} — ${t.hero.brand}`, description: t.groupsPage.body }
+  return pageMetadata({
+    locale,
+    path: "/groups",
+    title: `${t.nav.groups} — ${t.hero.brand}`,
+    description: t.groupsPage.body,
+  })
 }
 
 export default async function GroupsPage({
